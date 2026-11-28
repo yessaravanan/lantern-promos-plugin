@@ -4,11 +4,14 @@
   "type": "module",
   "description": "The Lantern Promos plugin for Claude: discount codes and sale prices while you shop.",
   "license": "MIT",
-  "engines": { "node": ">=24" },
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "test": "node --test tests/*.test.mjs",
     "validate": "node scripts/validate.mjs",
     "check:live": "node scripts/check-live.mjs",
+    "lock:tools": "node scripts/check-live.mjs --update",
     "sync:root": "rm -rf skills && cp -R plugins/lantern-promos/skills skills && cp plugins/lantern-promos/.claude-plugin/plugin.json plugin.json && cp plugins/lantern-promos/.mcp.json mcp.json"
   }
 }

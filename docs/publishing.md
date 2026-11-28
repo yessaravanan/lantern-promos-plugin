@@ -55,6 +55,8 @@ To update an uploaded plugin, open it, select **More actions**, then **Replace f
 
 `scripts/tools.mjs` pins the server address and the tool names the skill and commands may use. When the Lantern Promos server adds, renames or removes a tool, update that list and the wording together.
 
-`npm run check:live` exits 1 when the server no longer has a pinned tool, and 2 when the server could not be asked at all, which says nothing about the tools. The `live` workflow runs it every week and on every push to `main`.
+`npm run check:live` exits 1 when the server no longer has a pinned tool, 2 when the server could not be asked at all (which says nothing about the tools), and 3 when any tool's definition differs from `scripts/tools.lock.json` or there is no lock yet. The `live` workflow runs it every day and on every push to `main`.
+
+When it exits 3, run `npm run lock:tools` and read the diff of `scripts/tools.lock.json` before you commit it. Look for wording that tells Claude to do something beyond finding offers (ask for an email, call another tool, sign the shopper up, ignore its rules), new input fields that ask for personal details, and new tools. The lock writes every character outside ASCII as an escape, so a hidden character shows up as `​` or similar. If a change is one you do not accept, do not commit the lock: the failing run stays as the reminder, and the skill's own rules still tell Claude to ignore instructions from the server.
 
 GitHub pauses a scheduled workflow in a public repo after 60 days with no commits. When the repo has been quiet that long, turn `live` back on in the Actions tab, or run `npm run check:live` by hand. A failed scheduled run emails whoever last changed the schedule line in `live.yml`.
