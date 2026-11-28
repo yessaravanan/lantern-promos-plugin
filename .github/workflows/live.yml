@@ -1,9 +1,10 @@
 name: live
 
-# Kept out of the check workflow so a server outage cannot block a pull request.
+# Kept out of the check workflow so a server outage cannot block a pull request. Runs daily because the server's
+# tool definitions reach Claude without a commit here, and this is the only check that notices when they change.
 on:
   schedule:
-    - cron: '17 14 * * 1'
+    - cron: '17 14 * * *'
   push:
     branches: [main]
   workflow_dispatch:
@@ -19,5 +20,5 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 24
-      - name: Check the live server still has the tools the plugin names
+      - name: Check the live server still has the tools the plugin names, with the definitions in the lock
         run: npm run check:live

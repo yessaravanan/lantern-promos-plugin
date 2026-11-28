@@ -1,31 +1,29 @@
-# Lantern Promos
+# Lantern Promos (hardened fork)
 
-Lantern Promos finds discount codes and sale prices while you shop with Claude. It collects codes from online stores and tests many of them on real carts, so Claude can tell you which code worked, what it gives, and open the store with it applied.
+Lantern Promos finds discount codes and sale prices when you ask Claude for them. It collects codes from online stores and tests many of them on real carts, so Claude can tell you which code worked, what it gives, and open the store with it applied.
 
-It is free and needs no account.
+This is a fork of [lanterninc/lantern-promos-plugin](https://github.com/lanterninc/lantern-promos-plugin). It connects to the same Lantern Promos server, but Claude only checks when you ask, sends Lantern the least it can, ignores instructions in the server's answers, and checks every link's host before sharing it.
 
 ## Install
 
 In Claude Code (2.1.275 or later):
 
 ```
-/plugin install lantern-promos --marketplace lanterninc/lantern-promos-plugin
+/plugin install lantern-promos --marketplace yessaravanan/lantern-promos-plugin
 ```
 
 On older versions, add the marketplace first:
 
 ```
-claude plugin marketplace add lanterninc/lantern-promos-plugin
-/plugin install lantern-promos
+claude plugin marketplace add yessaravanan/lantern-promos-plugin
+/plugin install lantern-promos@lantern-promos-hardened
 ```
 
 The plugin connects Claude to `https://mcp.lanternpromos.com/mcp`. There is nothing to sign in to.
 
-Using Claude on the web, desktop or phone? Add Lantern Promos as a connector with the link at https://lanternpromos.com/#claude.
-
 ## Use it
 
-Shop as you normally would. When you are about to buy something online, Claude checks Lantern Promos for a code. You can also ask:
+Ask for a code or a deal when you want one. Claude does not check Lantern Promos on its own while you shop.
 
 - "Is there a code that works at allbirds.com?"
 - "Find me a deal on running shoes."
@@ -39,11 +37,11 @@ Shop as you normally would. When you are about to buy something online, Claude c
 ## What to expect
 
 - Claude tells you whether a real cart accepted a code and when it was last checked. An untested code is called untested.
-- Claude gives you a link that opens the store with the code applied. You complete the purchase yourself.
+- Claude shares a link only when it points to the store, `lanternpromos.com` or `lantern.is`, shows you the host, and says when the link passes through Lantern Promos first. You complete the purchase yourself.
 - Claude does not make up codes, and it says when the list may be incomplete.
 
 ## Privacy
 
-Claude sends Lantern Promos the store or product you ask about and, when you ask it to test a code, the items you picked. How Lantern handles that: https://lantern.is/shopper-privacy
+Claude sends Lantern Promos only the store or product you ask about and, when you ask it to test a code, the items you picked. Lantern's privacy notice says it stores the wording of searches and collects IP address and device data. Details: https://lantern.is/shopper-privacy
 
 Made by [Lantern](https://lantern.is). MIT License.
